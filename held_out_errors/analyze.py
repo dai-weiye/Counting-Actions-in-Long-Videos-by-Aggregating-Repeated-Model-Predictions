@@ -66,10 +66,45 @@ def direction(error):
     return "under" if error < 0 else "over" if error > 0 else "correct"
 
 
+def audit_directions(items, fixed_items):
+    with fixed_items.open() as stream:
+        fixed = [row for row in csv.DictReader(stream) if row["split"] == "dev_held_out"]
+    by_id = {row["item_id"]: row for row in fixed}
+    if len(fixed) != len(items) or set(by_id) != {row["item_id"] for row in items}:
+        raise ValueError("The fixed-domain replay and archived decoder must cover the same held-out videos")
+    evidence = {name: {k: 0 for k in ("gold_reported", "all_below", "all_above", "straddle_without_gold")}
+                for name in ("under", "over")}
+    integer = Counter()
+    for item in items:
+        gold = item["gold"]
+        reports = [item[key] for key in REPORTS]
+        row = by_id[item["item_id"]]
+        if row["early_count"] != row["four_slot_count"]:
+            raise ValueError(f"Integer exact and fixed four differ on {item['item_id']}")
+        integer[direction(int(row["four_slot_count"]) - gold)] += 1
+        error = item["archived_direction"]
+        if error == "correct":
+            continue
+        if gold in reports:
+            category = "gold_reported"
+        elif max(reports) < gold:
+            category = "all_below"
+        elif min(reports) > gold:
+            category = "all_above"
+        else:
+            category = "straddle_without_gold"
+        evidence[error][category] += 1
+    return {"held_out_n": len(items), "fixed_replay_sha256": sha256(fixed_items.read_bytes()).hexdigest(),
+            "archived_error_report_groups": evidence,
+            "fixed_integer_and_exact_directions": dict(sorted(integer.items()))}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, required=True, help="the package's data/action_count.csv")
     parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--fixed-items", type=Path,
+                        default=Path(__file__).resolve().parents[1] / "exact_stopping/items.csv")
     parser.add_argument("--resamples", type=int, default=200_000)
     parser.add_argument("--bootstrap-seed", type=int, default=0)
     args = parser.parse_args()
@@ -121,6 +156,9 @@ def main():
     }
     args.out_dir.mkdir(parents=True, exist_ok=True)
     (args.out_dir / "results.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    audit = audit_directions(individual, args.fixed_items)
+    audit["source_sha256"] = report["source_sha256"]
+    (args.out_dir / "direction_audit.json").write_text(json.dumps(audit, indent=2) + "\n")
     with (args.out_dir / "items.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=individual[0], lineterminator="\n")
         writer.writeheader()

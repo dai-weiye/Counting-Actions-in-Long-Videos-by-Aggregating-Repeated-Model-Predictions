@@ -1,0 +1,1965 @@
+{
+  "source_sha256": {
+    "data/action_count.csv": "f1b77135bb8571f0fb95f5a30c72ef487c7d55e0d20f313c3a65760e4788a998",
+    "exact_stopping/replay.py": "34a7df321d9fe65857f6cf433905b81887c37a74feaf0f479c1bf89edf94df0d",
+    "external_eval/calls.jsonl": "a992f769bb8cfd663ab05103d7951cbe210646a014f02c4b6aa8090fbe433e0d",
+    "external_eval/items.json": "1d05905c14e424bd42d7609770ed1e8865618dd12fca19fe6fbb73bffb769596",
+    "fourth_call/options.json": "4da983000380c79941bcdbd782b3b1c1e10e0813108d9736cdb3d52c861a3e79",
+    "open_weight_check/predictions.jsonl": "ac7c182a60f983712d4196d52e15b1b351e41500dd6abd95f6ea41cebc3ff55f",
+    "open_weight_test/cohort.json": "26be8ddd6e9311ee7e1045556fcafc92654b7ce1c0a06bca5d0aafd575904c27",
+    "open_weight_test/official_counts.json": "09c60b43a51168850e678e7ac510a49f7fabf8f634e22925c325e765d3e868bb",
+    "open_weight_test/predictions.jsonl": "fa021c084223a5ea8d99f8f612fe654c6808e8c3f95edcdae0c2537d799fb64c",
+    "stopping_comparison/compare.py": "1f9c818006aae348dade35adb1a9e9b30f6e5bf3d5168a165649cd02406a168d",
+    "stopping_comparison/results.json": "a34981d54c4a7479b932493940f90203f6de844b09a4dc6d52995b356b80dc5d",
+    "stopping_comparison/tie_sensitivity.py": "63e02cba4d251cfd3a5ced973a7ec3da629220f8997b1bf4538553ed95979a06"
+  },
+  "slot_order": [
+    "U1",
+    "U2",
+    "U3",
+    "C4"
+  ],
+  "record_count": 358,
+  "uniform_random_definition": "Uniformly permute candidate priority before inference and hold that order fixed across prefixes; each final maximizer then has probability 1 / number_of_maximizers.",
+  "estimand": "Expected four-report accuracy over random priorities, computed analytically with rational arithmetic; no stopping-cost measurement or new model inference.",
+  "by_domain": {
+    "fixed": {
+      "cohorts": {
+        "development_all": {
+          "n": 206,
+          "answered": 206,
+          "abstentions": 0,
+          "unique_maximum_items": 188,
+          "unique_maximum_correct": 147,
+          "tied_items": 18,
+          "tied_items_with_gold_among_maxima": 15,
+          "smallest": {
+            "correct": 152,
+            "accuracy_pct_all_items": 73.7864077669903
+          },
+          "largest": {
+            "correct": 157,
+            "accuracy_pct_all_items": 76.2135922330097
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "309/2",
+              "value": 154.5
+            },
+            "expected_accuracy_pct_all_items": 75.0
+          }
+        },
+        "development_held_out": {
+          "n": 103,
+          "answered": 103,
+          "abstentions": 0,
+          "unique_maximum_items": 96,
+          "unique_maximum_correct": 77,
+          "tied_items": 7,
+          "tied_items_with_gold_among_maxima": 7,
+          "smallest": {
+            "correct": 79,
+            "accuracy_pct_all_items": 76.69902912621359
+          },
+          "largest": {
+            "correct": 82,
+            "accuracy_pct_all_items": 79.6116504854369
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "161/2",
+              "value": 80.5
+            },
+            "expected_accuracy_pct_all_items": 78.15533980582525
+          }
+        },
+        "official_test_all": {
+          "n": 60,
+          "answered": 59,
+          "abstentions": 1,
+          "unique_maximum_items": 55,
+          "unique_maximum_correct": 32,
+          "tied_items": 4,
+          "tied_items_with_gold_among_maxima": 3,
+          "smallest": {
+            "correct": 33,
+            "accuracy_pct_all_items": 55.0
+          },
+          "largest": {
+            "correct": 34,
+            "accuracy_pct_all_items": 56.666666666666664
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "67/2",
+              "value": 33.5
+            },
+            "expected_accuracy_pct_all_items": 55.833333333333336
+          }
+        },
+        "open_weight_official_test_all": {
+          "n": 60,
+          "answered": 60,
+          "abstentions": 0,
+          "unique_maximum_items": 60,
+          "unique_maximum_correct": 16,
+          "tied_items": 0,
+          "tied_items_with_gold_among_maxima": 0,
+          "smallest": {
+            "correct": 16,
+            "accuracy_pct_all_items": 26.666666666666668
+          },
+          "largest": {
+            "correct": 16,
+            "accuracy_pct_all_items": 26.666666666666668
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "16",
+              "value": 16.0
+            },
+            "expected_accuracy_pct_all_items": 26.666666666666668
+          }
+        },
+        "open_weight_held_out": {
+          "n": 32,
+          "answered": 32,
+          "abstentions": 0,
+          "unique_maximum_items": 32,
+          "unique_maximum_correct": 12,
+          "tied_items": 0,
+          "tied_items_with_gold_among_maxima": 0,
+          "smallest": {
+            "correct": 12,
+            "accuracy_pct_all_items": 37.5
+          },
+          "largest": {
+            "correct": 12,
+            "accuracy_pct_all_items": 37.5
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "12",
+              "value": 12.0
+            },
+            "expected_accuracy_pct_all_items": 37.5
+          }
+        },
+        "official_test_four_usable": {
+          "n": 34,
+          "answered": 34,
+          "abstentions": 0,
+          "unique_maximum_items": 33,
+          "unique_maximum_correct": 23,
+          "tied_items": 1,
+          "tied_items_with_gold_among_maxima": 1,
+          "smallest": {
+            "correct": 24,
+            "accuracy_pct_all_items": 70.58823529411765
+          },
+          "largest": {
+            "correct": 23,
+            "accuracy_pct_all_items": 67.6470588235294
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "47/2",
+              "value": 23.5
+            },
+            "expected_accuracy_pct_all_items": 69.11764705882354
+          }
+        },
+        "open_weight_official_test_four_usable": {
+          "n": 59,
+          "answered": 59,
+          "abstentions": 0,
+          "unique_maximum_items": 59,
+          "unique_maximum_correct": 15,
+          "tied_items": 0,
+          "tied_items_with_gold_among_maxima": 0,
+          "smallest": {
+            "correct": 15,
+            "accuracy_pct_all_items": 25.423728813559322
+          },
+          "largest": {
+            "correct": 15,
+            "accuracy_pct_all_items": 25.423728813559322
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "15",
+              "value": 15.0
+            },
+            "expected_accuracy_pct_all_items": 25.423728813559322
+          }
+        }
+      },
+      "tied_items": [
+        {
+          "split": "dev_fit",
+          "item_id": "count_10",
+          "gold": 3,
+          "reports": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -2,
+            "2": -2,
+            "3": -12,
+            "4": -20,
+            "5": -28
+          },
+          "maximizers": [
+            1,
+            2
+          ],
+          "smallest": 1,
+          "largest": 2,
+          "uniform_correct_probability": {
+            "fraction": "0",
+            "value": 0.0
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_11",
+          "gold": 3,
+          "reports": [
+            2,
+            3,
+            2,
+            3
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -12,
+            "2": -2,
+            "3": -2,
+            "4": -12,
+            "5": -20
+          },
+          "maximizers": [
+            2,
+            3
+          ],
+          "smallest": 2,
+          "largest": 3,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_140",
+          "gold": 3,
+          "reports": [
+            4,
+            3,
+            1,
+            2
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -11,
+            "2": -7,
+            "3": -7,
+            "4": -11,
+            "5": -20
+          },
+          "maximizers": [
+            2,
+            3
+          ],
+          "smallest": 2,
+          "largest": 3,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_143",
+          "gold": 2,
+          "reports": [
+            2,
+            3,
+            2,
+            3
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -12,
+            "2": -2,
+            "3": -2,
+            "4": -12,
+            "5": -20
+          },
+          "maximizers": [
+            2,
+            3
+          ],
+          "smallest": 2,
+          "largest": 3,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_152",
+          "gold": 3,
+          "reports": [
+            2,
+            3,
+            3,
+            2
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -12,
+            "2": -2,
+            "3": -2,
+            "4": -12,
+            "5": -20
+          },
+          "maximizers": [
+            2,
+            3
+          ],
+          "smallest": 2,
+          "largest": 3,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_185",
+          "gold": 5,
+          "reports": [
+            5,
+            4,
+            5,
+            4
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -28,
+            "2": -20,
+            "3": -12,
+            "4": -2,
+            "5": -2
+          },
+          "maximizers": [
+            4,
+            5
+          ],
+          "smallest": 4,
+          "largest": 5,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_201",
+          "gold": 2,
+          "reports": [
+            4,
+            2,
+            2,
+            4
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -16,
+            "2": -6,
+            "3": -8,
+            "4": -6,
+            "5": -16
+          },
+          "maximizers": [
+            2,
+            4
+          ],
+          "smallest": 2,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_216",
+          "gold": 3,
+          "reports": [
+            1,
+            4,
+            4,
+            1
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -10,
+            "2": -12,
+            "3": -12,
+            "4": -10,
+            "5": -20
+          },
+          "maximizers": [
+            1,
+            4
+          ],
+          "smallest": 1,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "0",
+            "value": 0.0
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_222",
+          "gold": 4,
+          "reports": [
+            5,
+            5,
+            4,
+            4
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -28,
+            "2": -20,
+            "3": -12,
+            "4": -2,
+            "5": -2
+          },
+          "maximizers": [
+            4,
+            5
+          ],
+          "smallest": 4,
+          "largest": 5,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_224",
+          "gold": 2,
+          "reports": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -2,
+            "2": -2,
+            "3": -12,
+            "4": -20,
+            "5": -28
+          },
+          "maximizers": [
+            1,
+            2
+          ],
+          "smallest": 1,
+          "largest": 2,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_226",
+          "gold": 1,
+          "reports": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -2,
+            "2": -2,
+            "3": -12,
+            "4": -20,
+            "5": -28
+          },
+          "maximizers": [
+            1,
+            2
+          ],
+          "smallest": 1,
+          "largest": 2,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_30",
+          "gold": 3,
+          "reports": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -16,
+            "2": -6,
+            "3": -8,
+            "4": -6,
+            "5": -16
+          },
+          "maximizers": [
+            2,
+            4
+          ],
+          "smallest": 2,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "0",
+            "value": 0.0
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_34",
+          "gold": 4,
+          "reports": [
+            4,
+            1,
+            1,
+            4
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -10,
+            "2": -12,
+            "3": -12,
+            "4": -10,
+            "5": -20
+          },
+          "maximizers": [
+            1,
+            4
+          ],
+          "smallest": 1,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_35",
+          "gold": 2,
+          "reports": [
+            4,
+            2,
+            2,
+            4
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -16,
+            "2": -6,
+            "3": -8,
+            "4": -6,
+            "5": -16
+          },
+          "maximizers": [
+            2,
+            4
+          ],
+          "smallest": 2,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_40",
+          "gold": 4,
+          "reports": [
+            3,
+            4,
+            4,
+            3
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -20,
+            "2": -12,
+            "3": -2,
+            "4": -2,
+            "5": -12
+          },
+          "maximizers": [
+            3,
+            4
+          ],
+          "smallest": 3,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_43",
+          "gold": 5,
+          "reports": [
+            5,
+            4,
+            5,
+            4
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -28,
+            "2": -20,
+            "3": -12,
+            "4": -2,
+            "5": -2
+          },
+          "maximizers": [
+            4,
+            5
+          ],
+          "smallest": 4,
+          "largest": 5,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_48",
+          "gold": 2,
+          "reports": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -2,
+            "2": -2,
+            "3": -12,
+            "4": -20,
+            "5": -28
+          },
+          "maximizers": [
+            1,
+            2
+          ],
+          "smallest": 1,
+          "largest": 2,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_80",
+          "gold": 5,
+          "reports": [
+            5,
+            5,
+            4,
+            4
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -28,
+            "2": -20,
+            "3": -12,
+            "4": -2,
+            "5": -2
+          },
+          "maximizers": [
+            4,
+            5
+          ],
+          "smallest": 4,
+          "largest": 5,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "test",
+          "item_id": "AC_21",
+          "gold": 5,
+          "reports": [
+            4,
+            null,
+            3,
+            null
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -10,
+            "2": -6,
+            "3": -1,
+            "4": -1,
+            "5": -6
+          },
+          "maximizers": [
+            3,
+            4
+          ],
+          "smallest": 3,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "0",
+            "value": 0.0
+          }
+        },
+        {
+          "split": "test",
+          "item_id": "AC_30",
+          "gold": 1,
+          "reports": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -2,
+            "2": -2,
+            "3": -12,
+            "4": -20,
+            "5": -28
+          },
+          "maximizers": [
+            1,
+            2
+          ],
+          "smallest": 1,
+          "largest": 2,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "test",
+          "item_id": "AC_33",
+          "gold": 4,
+          "reports": [
+            2,
+            null,
+            null,
+            4
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -8,
+            "2": -3,
+            "3": -4,
+            "4": -3,
+            "5": -8
+          },
+          "maximizers": [
+            2,
+            4
+          ],
+          "smallest": 2,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "test",
+          "item_id": "AC_7",
+          "gold": 4,
+          "reports": [
+            null,
+            null,
+            3,
+            4
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -10,
+            "2": -6,
+            "3": -1,
+            "4": -1,
+            "5": -6
+          },
+          "maximizers": [
+            3,
+            4
+          ],
+          "smallest": 3,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        }
+      ],
+      "abstaining_items": [
+        {
+          "split": "test",
+          "item_id": "AC_24"
+        }
+      ]
+    },
+    "offered": {
+      "cohorts": {
+        "development_all": {
+          "n": 206,
+          "answered": 206,
+          "abstentions": 0,
+          "unique_maximum_items": 186,
+          "unique_maximum_correct": 146,
+          "tied_items": 20,
+          "tied_items_with_gold_among_maxima": 16,
+          "smallest": {
+            "correct": 151,
+            "accuracy_pct_all_items": 73.30097087378641
+          },
+          "largest": {
+            "correct": 157,
+            "accuracy_pct_all_items": 76.2135922330097
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "154",
+              "value": 154.0
+            },
+            "expected_accuracy_pct_all_items": 74.75728155339806
+          }
+        },
+        "development_held_out": {
+          "n": 103,
+          "answered": 103,
+          "abstentions": 0,
+          "unique_maximum_items": 95,
+          "unique_maximum_correct": 76,
+          "tied_items": 8,
+          "tied_items_with_gold_among_maxima": 8,
+          "smallest": {
+            "correct": 78,
+            "accuracy_pct_all_items": 75.72815533980582
+          },
+          "largest": {
+            "correct": 82,
+            "accuracy_pct_all_items": 79.6116504854369
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "80",
+              "value": 80.0
+            },
+            "expected_accuracy_pct_all_items": 77.66990291262135
+          }
+        },
+        "official_test_all": {
+          "n": 60,
+          "answered": 59,
+          "abstentions": 1,
+          "unique_maximum_items": 55,
+          "unique_maximum_correct": 37,
+          "tied_items": 4,
+          "tied_items_with_gold_among_maxima": 3,
+          "smallest": {
+            "correct": 38,
+            "accuracy_pct_all_items": 63.333333333333336
+          },
+          "largest": {
+            "correct": 39,
+            "accuracy_pct_all_items": 65.0
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "77/2",
+              "value": 38.5
+            },
+            "expected_accuracy_pct_all_items": 64.16666666666667
+          }
+        },
+        "open_weight_official_test_all": {
+          "n": 60,
+          "answered": 60,
+          "abstentions": 0,
+          "unique_maximum_items": 60,
+          "unique_maximum_correct": 15,
+          "tied_items": 0,
+          "tied_items_with_gold_among_maxima": 0,
+          "smallest": {
+            "correct": 15,
+            "accuracy_pct_all_items": 25.0
+          },
+          "largest": {
+            "correct": 15,
+            "accuracy_pct_all_items": 25.0
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "15",
+              "value": 15.0
+            },
+            "expected_accuracy_pct_all_items": 25.0
+          }
+        },
+        "open_weight_held_out": {
+          "n": 32,
+          "answered": 32,
+          "abstentions": 0,
+          "unique_maximum_items": 32,
+          "unique_maximum_correct": 12,
+          "tied_items": 0,
+          "tied_items_with_gold_among_maxima": 0,
+          "smallest": {
+            "correct": 12,
+            "accuracy_pct_all_items": 37.5
+          },
+          "largest": {
+            "correct": 12,
+            "accuracy_pct_all_items": 37.5
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "12",
+              "value": 12.0
+            },
+            "expected_accuracy_pct_all_items": 37.5
+          }
+        },
+        "official_test_four_usable": {
+          "n": 34,
+          "answered": 34,
+          "abstentions": 0,
+          "unique_maximum_items": 33,
+          "unique_maximum_correct": 24,
+          "tied_items": 1,
+          "tied_items_with_gold_among_maxima": 1,
+          "smallest": {
+            "correct": 25,
+            "accuracy_pct_all_items": 73.52941176470588
+          },
+          "largest": {
+            "correct": 24,
+            "accuracy_pct_all_items": 70.58823529411765
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "49/2",
+              "value": 24.5
+            },
+            "expected_accuracy_pct_all_items": 72.05882352941177
+          }
+        },
+        "open_weight_official_test_four_usable": {
+          "n": 59,
+          "answered": 59,
+          "abstentions": 0,
+          "unique_maximum_items": 59,
+          "unique_maximum_correct": 14,
+          "tied_items": 0,
+          "tied_items_with_gold_among_maxima": 0,
+          "smallest": {
+            "correct": 14,
+            "accuracy_pct_all_items": 23.728813559322035
+          },
+          "largest": {
+            "correct": 14,
+            "accuracy_pct_all_items": 23.728813559322035
+          },
+          "uniform_random": {
+            "expected_correct": {
+              "fraction": "14",
+              "value": 14.0
+            },
+            "expected_accuracy_pct_all_items": 23.728813559322035
+          }
+        }
+      },
+      "tied_items": [
+        {
+          "split": "dev_fit",
+          "item_id": "count_10",
+          "gold": 3,
+          "reports": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            6
+          ],
+          "scores": {
+            "1": -2,
+            "2": -2,
+            "3": -12,
+            "6": -36
+          },
+          "maximizers": [
+            1,
+            2
+          ],
+          "smallest": 1,
+          "largest": 2,
+          "uniform_correct_probability": {
+            "fraction": "0",
+            "value": 0.0
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_11",
+          "gold": 3,
+          "reports": [
+            2,
+            3,
+            2,
+            3
+          ],
+          "candidates": [
+            2,
+            3,
+            5,
+            6
+          ],
+          "scores": {
+            "2": -2,
+            "3": -2,
+            "5": -20,
+            "6": -28
+          },
+          "maximizers": [
+            2,
+            3
+          ],
+          "smallest": 2,
+          "largest": 3,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_140",
+          "gold": 3,
+          "reports": [
+            4,
+            3,
+            1,
+            2
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "scores": {
+            "1": -11,
+            "2": -7,
+            "3": -7,
+            "4": -11
+          },
+          "maximizers": [
+            2,
+            3
+          ],
+          "smallest": 2,
+          "largest": 3,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_143",
+          "gold": 2,
+          "reports": [
+            2,
+            3,
+            2,
+            3
+          ],
+          "candidates": [
+            2,
+            3,
+            4,
+            6
+          ],
+          "scores": {
+            "2": -2,
+            "3": -2,
+            "4": -12,
+            "6": -28
+          },
+          "maximizers": [
+            2,
+            3
+          ],
+          "smallest": 2,
+          "largest": 3,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_147",
+          "gold": 3,
+          "reports": [
+            5,
+            5,
+            6,
+            6
+          ],
+          "candidates": [
+            0,
+            3,
+            5,
+            6
+          ],
+          "scores": {
+            "0": -44,
+            "3": -20,
+            "5": -2,
+            "6": -2
+          },
+          "maximizers": [
+            5,
+            6
+          ],
+          "smallest": 5,
+          "largest": 6,
+          "uniform_correct_probability": {
+            "fraction": "0",
+            "value": 0.0
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_152",
+          "gold": 3,
+          "reports": [
+            2,
+            3,
+            3,
+            2
+          ],
+          "candidates": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "scores": {
+            "0": -20,
+            "2": -2,
+            "3": -2,
+            "5": -20
+          },
+          "maximizers": [
+            2,
+            3
+          ],
+          "smallest": 2,
+          "largest": 3,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_185",
+          "gold": 5,
+          "reports": [
+            5,
+            4,
+            5,
+            4
+          ],
+          "candidates": [
+            0,
+            4,
+            5,
+            6
+          ],
+          "scores": {
+            "0": -36,
+            "4": -2,
+            "5": -2,
+            "6": -12
+          },
+          "maximizers": [
+            4,
+            5
+          ],
+          "smallest": 4,
+          "largest": 5,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_201",
+          "gold": 2,
+          "reports": [
+            4,
+            2,
+            2,
+            4
+          ],
+          "candidates": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "2": -6,
+            "3": -8,
+            "4": -6,
+            "5": -16
+          },
+          "maximizers": [
+            2,
+            4
+          ],
+          "smallest": 2,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_216",
+          "gold": 3,
+          "reports": [
+            1,
+            4,
+            4,
+            1
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "scores": {
+            "1": -10,
+            "2": -12,
+            "3": -12,
+            "4": -10
+          },
+          "maximizers": [
+            1,
+            4
+          ],
+          "smallest": 1,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "0",
+            "value": 0.0
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_222",
+          "gold": 4,
+          "reports": [
+            5,
+            5,
+            4,
+            4
+          ],
+          "candidates": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "0": -36,
+            "3": -12,
+            "4": -2,
+            "5": -2
+          },
+          "maximizers": [
+            4,
+            5
+          ],
+          "smallest": 4,
+          "largest": 5,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_224",
+          "gold": 2,
+          "reports": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "candidates": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -2,
+            "2": -2,
+            "4": -20,
+            "5": -28
+          },
+          "maximizers": [
+            1,
+            2
+          ],
+          "smallest": 1,
+          "largest": 2,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_226",
+          "gold": 1,
+          "reports": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "candidates": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "scores": {
+            "1": -2,
+            "2": -2,
+            "4": -20,
+            "5": -28
+          },
+          "maximizers": [
+            1,
+            2
+          ],
+          "smallest": 1,
+          "largest": 2,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_30",
+          "gold": 3,
+          "reports": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "candidates": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "scores": {
+            "0": -24,
+            "2": -6,
+            "3": -8,
+            "4": -6
+          },
+          "maximizers": [
+            2,
+            4
+          ],
+          "smallest": 2,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "0",
+            "value": 0.0
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_34",
+          "gold": 4,
+          "reports": [
+            4,
+            1,
+            1,
+            4
+          ],
+          "candidates": [
+            0,
+            1,
+            4,
+            6
+          ],
+          "scores": {
+            "0": -20,
+            "1": -10,
+            "4": -10,
+            "6": -28
+          },
+          "maximizers": [
+            1,
+            4
+          ],
+          "smallest": 1,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_35",
+          "gold": 2,
+          "reports": [
+            4,
+            2,
+            2,
+            4
+          ],
+          "candidates": [
+            2,
+            4,
+            5,
+            6
+          ],
+          "scores": {
+            "2": -6,
+            "4": -6,
+            "5": -16,
+            "6": -24
+          },
+          "maximizers": [
+            2,
+            4
+          ],
+          "smallest": 2,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_fit",
+          "item_id": "count_40",
+          "gold": 4,
+          "reports": [
+            3,
+            4,
+            4,
+            3
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "scores": {
+            "1": -20,
+            "2": -12,
+            "3": -2,
+            "4": -2
+          },
+          "maximizers": [
+            3,
+            4
+          ],
+          "smallest": 3,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_43",
+          "gold": 5,
+          "reports": [
+            5,
+            4,
+            5,
+            4
+          ],
+          "candidates": [
+            1,
+            4,
+            5,
+            6
+          ],
+          "scores": {
+            "1": -28,
+            "4": -2,
+            "5": -2,
+            "6": -12
+          },
+          "maximizers": [
+            4,
+            5
+          ],
+          "smallest": 4,
+          "largest": 5,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_48",
+          "gold": 2,
+          "reports": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "candidates": [
+            1,
+            2,
+            3,
+            6
+          ],
+          "scores": {
+            "1": -2,
+            "2": -2,
+            "3": -12,
+            "6": -36
+          },
+          "maximizers": [
+            1,
+            2
+          ],
+          "smallest": 1,
+          "largest": 2,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_80",
+          "gold": 5,
+          "reports": [
+            5,
+            5,
+            4,
+            4
+          ],
+          "candidates": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "scores": {
+            "2": -20,
+            "3": -12,
+            "4": -2,
+            "5": -2
+          },
+          "maximizers": [
+            4,
+            5
+          ],
+          "smallest": 4,
+          "largest": 5,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "dev_held_out",
+          "item_id": "count_83",
+          "gold": 5,
+          "reports": [
+            5,
+            0,
+            5,
+            0
+          ],
+          "candidates": [
+            0,
+            4,
+            5,
+            6
+          ],
+          "scores": {
+            "0": -18,
+            "4": -20,
+            "5": -18,
+            "6": -28
+          },
+          "maximizers": [
+            0,
+            5
+          ],
+          "smallest": 0,
+          "largest": 5,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "test",
+          "item_id": "AC_21",
+          "gold": 5,
+          "reports": [
+            4,
+            null,
+            3,
+            null
+          ],
+          "candidates": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "scores": {
+            "0": -14,
+            "1": -10,
+            "3": -1,
+            "4": -1,
+            "5": -6,
+            "6": -10
+          },
+          "maximizers": [
+            3,
+            4
+          ],
+          "smallest": 3,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "0",
+            "value": 0.0
+          }
+        },
+        {
+          "split": "test",
+          "item_id": "AC_30",
+          "gold": 1,
+          "reports": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "candidates": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "scores": {
+            "0": -12,
+            "1": -2,
+            "2": -2,
+            "3": -12,
+            "4": -20,
+            "6": -36
+          },
+          "maximizers": [
+            1,
+            2
+          ],
+          "smallest": 1,
+          "largest": 2,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "test",
+          "item_id": "AC_33",
+          "gold": 4,
+          "reports": [
+            2,
+            null,
+            null,
+            4
+          ],
+          "candidates": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "scores": {
+            "0": -12,
+            "1": -8,
+            "2": -3,
+            "4": -3,
+            "5": -8,
+            "6": -12
+          },
+          "maximizers": [
+            2,
+            4
+          ],
+          "smallest": 2,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        },
+        {
+          "split": "test",
+          "item_id": "AC_7",
+          "gold": 4,
+          "reports": [
+            null,
+            null,
+            3,
+            4
+          ],
+          "candidates": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "scores": {
+            "0": -14,
+            "1": -10,
+            "3": -1,
+            "4": -1,
+            "5": -6,
+            "6": -10
+          },
+          "maximizers": [
+            3,
+            4
+          ],
+          "smallest": 3,
+          "largest": 4,
+          "uniform_correct_probability": {
+            "fraction": "1/2",
+            "value": 0.5
+          }
+        }
+      ],
+      "abstaining_items": [
+        {
+          "split": "test",
+          "item_id": "AC_24"
+        }
+      ]
+    }
+  }
+}

@@ -24,6 +24,49 @@ Three equal usable reports guarantee the four-slot decision in both candidate do
 
 Two equal usable reports define an empirical heuristic. For example, with options 1, 2, 3 and 4, the sequence `2, 2, 1, 1` yields 2 after the second report and 1 after the fourth in both domains. The item table lists every observed disagreement for this policy.
 
+## Exact stopping for plurality voting
+
+The vote audit enumerates all legal remaining reports, including blanks in any slot, and finds the earliest prefix that determines each rule's four-slot output. First-encounter voting selects the first reported count among tied plurality winners. The matched comparisons give voting and distance scoring the same candidates and select the smaller count on a tie. For fixed-range voting, a numeric response outside 1 through 5 casts no vote for any candidate. Four blanks always yield an abstention.
+
+| DeepSeek official test, 60 videos | Calls | Correct |
+| --- | ---: | ---: |
+| Vote on offered options, first-encounter ties | 147 | 37 |
+| Vote on 1 through 5, smaller-count ties | 187 | 33 |
+| Distance score on 1 through 5, smaller-count ties | 180 | 33 |
+| Vote on offered options, smaller-count ties | 191 | 38 |
+| Distance score on offered options, smaller-count ties | 191 | 38 |
+
+The first-encounter vote and the fixed-range distance rule differed on 10 test decisions. With the offered options and smaller-count ties, both rules stopped at the same slot and returned the same output on every test video. On the 103 held-out development videos, the first fixed-range count and the four-slot distance rule each missed 24 questions, with 15 errors in common. Exact stopping retained the four-slot error list in 292 calls. The [audit results](vote_audit.json) identify the nine videos unique to each error list.
+
+Run the following commands from the release root to reproduce the vote and error-list results.
+
+```sh
+python -B stopping_comparison/vote_audit.py --package . --out replay_vote_audit.json
+cmp replay_vote_audit.json stopping_comparison/vote_audit.json
+```
+
+## Sensitivity to the fixed tie priority
+
+The default rule selects the smallest count among exact integer-score maximizers. This priority defines the output on a tie; the stopping certificate bounds every remaining report conditional on that priority. Any other candidate order fixed before inference also defines a deterministic tie rule for the certificate.
+
+The [tie audit](tie_sensitivity.json) compares the smallest and largest maximizers with a uniform random priority. For the latter, uniformly permute the candidates before inference and keep that order fixed across all prefixes. Each final maximizer then has the same probability of winning. The audit computes expected correctness exactly as `1 / number_of_maximizers` when the gold count is a maximizer and zero otherwise, using rational arithmetic. It samples no priorities or model outputs. Fractional totals are expectations over priority orders, rather than observed counts of correct answers. A record containing four blanks retains its abstention and contributes zero accuracy.
+
+| Domain and cohort | Ties | Smallest correct | Largest correct | Uniform expected correct | Uniform expected accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed, 103 held-out videos | 7 | 79 | 82 | 80.5 | 78.16% |
+| Fixed, 60 DeepSeek test videos | 4 | 33 | 34 | 33.5 | 55.83% |
+| Offered, 103 held-out videos | 8 | 78 | 82 | 80.0 | 77.67% |
+| Offered, 60 DeepSeek test videos | 4 | 38 | 39 | 38.5 | 64.17% |
+
+Both test-domain totals include one abstention. The JSON covers all five cohorts and the two complete-response test subsets in each domain. It lists every tied item with its reports, candidate scores, gold count, maximizers, and exact correctness probability. This is an accuracy sensitivity analysis of the full four-report decision; it makes no claim about stopping costs under randomized priorities.
+
+The script checks the smallest-count results against the frozen comparison, verifies that unique maxima are unchanged, and exhaustively enumerates the candidate priority orders for each distinct observed maximizer set to check the uniform probability. Boundary checks cover all-blank reports, a singleton candidate set, and a five-way tie with an interior gold count. Input and analysis-source checksums are stored with the results.
+
+```sh
+python -B stopping_comparison/tie_sensitivity.py --package . --out replay_tie_sensitivity.json
+cmp replay_tie_sensitivity.json stopping_comparison/tie_sensitivity.json
+```
+
 ## Fixed-domain replay
 
 | Cohort | Policy | Calls | Same four-slot decisions | Correct |
@@ -47,7 +90,7 @@ On held-out development, exact stopping used fewer calls than two-agree on 12 qu
 
 On the official test, the first usable policy reached its final slot after one, two, three or four calls on 51, 4, 4 and 1 questions, respectively. It answered 59 of 60. Using just the first report answered 51. The raw first report matched 41 four-slot decisions and got 33 questions correct. Clipping the first report to 1 through 5 gave 47 matches and 29 correct. On held-out development, each question had a valid first response. Both single-report rules and first usable answered all 103, matched 83 four-slot decisions and got 79 correct. All denominators include unanswered questions. [Paired results and stopping slots](paired_stops.json)
 
-Run the following commands from the package root. Add `--domain offered` to score against the offered-option four-slot reference.
+Run the following commands from the repository root. Add `--domain offered` to score against the offered-option four-slot reference.
 
 ```sh
 python -B stopping_comparison/paired_stops.py --root . --out replay_paired_stops.json
@@ -69,7 +112,7 @@ The original [item table](items.csv) retains these decisions and their annotatio
 
 ## Reproduce the comparison
 
-Python and NumPy are sufficient. From the extracted anonymous package root, run the command below with the comparison script from this directory.
+Use Python and NumPy to run the comparison from the repository root.
 
 ```sh
 python -B stopping_comparison/compare.py --package . --out-dir replay_comparison
@@ -77,7 +120,7 @@ cmp replay_comparison/items.csv stopping_comparison/items.csv
 cmp replay_comparison/results.json stopping_comparison/results.json
 ```
 
-The commands above run from the repository root. The scorer verifies every archived exact-stopping item and every original summary field in both domains, including file digests and the two complete-response test subsets.
+The scorer verifies every archived exact-stopping item and every original summary field in both domains, including file digests and the two complete-response test subsets.
 
 The [item table](items.csv) has one row per domain, recorded question and policy. Held-out development rows carry the split label `dev_held_out` and also contribute to `development_all`. The [results file](results.json) provides all seven policies, both domains and all five cohorts. It records total requests, total usable reports among those requests, matching and differing four-slot decisions, questions answered, questions correct, and accuracy on all questions.
 
@@ -96,7 +139,7 @@ The same 32 held-out videos each have six groups of four separately sampled inpu
 
 This table uses the fixed domain. The exact rule used 573 of 768 planned slots for each model. Across the same groups, three fixed calls matched 177 of 192 four-slot decisions for DeepSeek and 180 of 192 for Qwen. The two-agree rule used 562 and 458 calls and changed four and three decisions, respectively. With the offered domain, exact stopping reproduced every decision with 619 calls for DeepSeek and 597 for Qwen.
 
-From the extracted package root, the following command reproduces the [per-group results](seed_groups.json) and [item-level records](seed_items.csv). It also checks each fixed-domain group's four-slot accuracy, answer yield and number of usable reports against the original group ledger analysis.
+From the repository root, the following command reproduces the [per-group results](seed_groups.json) and [item-level records](seed_items.csv). It also checks each fixed-domain group's four-slot accuracy, answer yield and number of usable reports against the original group ledger analysis.
 
 ```sh
 python -B stopping_comparison/seed_groups.py --package . --out-dir replay_comparison
@@ -125,7 +168,7 @@ The eight-call grouping was chosen after data collection. For each video, we con
 
 With the offered options, exact stopping preserved all 96 decisions in 576 DeepSeek calls and 524 Qwen calls. On Qwen video `count_9`, the eight reports were 4, 4, 4, 2, 2, 4, 2 and 2. Three-agree returned 4. Four votes for each count gave equal final scores, and the tie rule selected 2, the annotation. [Results for both domains and every changed agreement-rule decision](seed_horizons.json)
 
-The replay checks the archived four-call group summaries before evaluating eight calls. At every observed prefix through the exact stop, an independent batch scorer checks whether any admissible completion changes the decision. The scores add over reports, so enumeration over multisets of offered values and blanks covers every possible order. The script requires a counterexample at every rejected prefix and invariance at the selected prefix. Run it from the package root.
+The replay checks the archived four-call group summaries before evaluating eight calls. At every observed prefix through the exact stop, an independent batch scorer checks whether any admissible completion changes the decision. The scores add over reports, so enumeration over multisets of offered values and blanks covers every possible order. The script requires a counterexample at every rejected prefix and invariance at the selected prefix. Run it from the repository root.
 
 ```sh
 python -B stopping_comparison/seed_horizons.py --package . --out replay_seed_horizons.json
@@ -137,13 +180,23 @@ cmp replay_seed_horizons.json stopping_comparison/seed_horizons.json
 The [token replay](token_results.json) joins each of the 240 original API usage records to its question, slot and frozen request digest. It sums recorded prompt and completion tokens over the slots that each policy retains, including unusable model answers. Across all four slots the API recorded 8,602,600 tokens. In the fixed domain exact stopping retains 6,474,459 tokens (24.74% fewer) and fixed three retains 6,436,394 (25.18% fewer). They retain 180 calls apiece and use different subsets of the original responses. These are retrospective token totals. Deployment latency and financial charges require separate measurements.
 
 ```sh
-python -B stopping_comparison/token_replay.py --package . --items stopping_comparison/items.csv --usage stopping_usage/official_api_usage.jsonl --out replay_comparison/token_results.json
-cmp replay_comparison/token_results.json stopping_comparison/token_results.json
+python -B stopping_comparison/token_replay.py --package . --items stopping_comparison/items.csv --usage stopping_usage/official_api_usage.jsonl --out replay_tokens.json
+cmp replay_tokens.json stopping_comparison/token_results.json
 ```
 
 The API separately recorded `usage.completion_tokens_details.reasoning_tokens` for every slot. The [reasoning ledger](../stopping_usage/reasoning_usage.jsonl) retains all 240 counters and frozen request digests, with [source checksums](../stopping_usage/reasoning_provenance.json). These tokens are a subset of completion tokens. Exact stopping retains 697,054 of 899,398 reasoning tokens (22.50% fewer); fixed three retains 658,986 (26.73% fewer). The [reasoning replay](reasoning_results.json) covers all seven policies and both candidate domains using the same retained slots as the total-token replay.
 
 ```sh
-python -B stopping_comparison/reasoning_replay.py --package . --out replay_comparison/reasoning_results.json
-cmp replay_comparison/reasoning_results.json stopping_comparison/reasoning_results.json
+python -B stopping_comparison/reasoning_replay.py --package . --out replay_reasoning.json
+cmp replay_reasoning.json stopping_comparison/reasoning_results.json
+```
+
+## Ablation of the rival-specific margin
+
+For each question the common bound uses a single maximum one-call score difference across all ordered candidate pairs and all legal reports, including a blank. With `m` calls left, it allows each rival to gain `m` times this maximum on the current leader. The pair-specific rule uses the largest possible gain of that particular rival on that leader. Both rules use integer MAMC scores, the same sequence of reports and candidates, smaller-count ties and abstention after four blanks. This post hoc comparison uses archived calls.
+
+With fixed candidates, the common and pair-specific bounds used 385 and 292 DeepSeek calls on the 103 held-out videos and 229 and 180 on the 60 test videos. The pair-specific rule stopped earlier on 81 and 47 videos, respectively. The [complete results](bound_ablation.json) also cover Qwen and offered-option scoring. The replay checks both outputs against each archived four-call decision and checks the order of the two stopping times on each video.
+
+```sh
+python -B stopping_comparison/bound_ablation.py --package . | cmp - stopping_comparison/bound_ablation.json
 ```

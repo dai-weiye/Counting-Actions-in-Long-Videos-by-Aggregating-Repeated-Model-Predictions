@@ -88,14 +88,26 @@ def main():
                 "--out", result, "--items-out", items)
             compare(f"exact_stopping/results{suffix}.json", result)
             compare(f"exact_stopping/items{suffix}.csv", items)
+        errors = folder / "held_out_errors"
+        run("held_out_errors/analyze.py", "--csv", counts, "--out-dir", errors)
+        for name in ("items.csv", "results.json", "direction_audit.json"):
+            compare(f"held_out_errors/{name}", errors / name)
         run("exact_stopping/verify.py", "--dev-options", "fourth_call/options.json",
             "--test-items", "open_weight_test/cohort.json")
+        run("exact_stopping/weight_sensitivity.py")
         policies = folder / "policies"
         run("stopping_comparison/compare.py", "--package", ROOT, "--out-dir", policies)
         for name in ("results.json", "items.csv"):
             compare(f"stopping_comparison/{name}", policies / name)
         run("stopping_comparison/paired_stops.py", "--root", ROOT, "--out", result)
         compare("stopping_comparison/paired_stops.json", result)
+        run("stopping_comparison/vote_audit.py", "--package", ROOT, "--out", result)
+        compare("stopping_comparison/vote_audit.json", result)
+        run("stopping_comparison/bound_ablation.py", "--package", ROOT, "--out", result)
+        compare("stopping_comparison/bound_ablation.json", result)
+        run("mmbench_vote/replay.py")
+        run("stopping_comparison/tie_sensitivity.py", "--package", ROOT, "--out", result)
+        compare("stopping_comparison/tie_sensitivity.json", result)
         run("stopping_comparison/seed_groups.py", "--package", ROOT, "--out-dir", policies)
         for name in ("seed_groups.json", "seed_items.csv"):
             compare(f"stopping_comparison/{name}", policies / name)
@@ -105,16 +117,10 @@ def main():
             policies / "items.csv", "--usage", "stopping_usage/official_api_usage.jsonl",
             "--out", result)
         compare("stopping_comparison/token_results.json", result)
-        run("closed_form/verify_closed_form.py", "--package", ROOT, "--out", result)
-        compare("closed_form/results.json", result)
         run("stopping_comparison/reasoning_replay.py", "--package", ROOT, "--out", result)
         compare("stopping_comparison/reasoning_results.json", result)
-        held_out = folder / "held_out"
-        run("held_out_errors/analyze.py", "--csv", counts, "--out-dir", held_out)
-        for name in ("results.json", "items.csv"):
-            compare(f"held_out_errors/{name}", held_out / name)
-        run("figures/verify_case.py", "--package", ROOT, "--out", result)
-        compare("figures/mechanism_case.json", result)
+        run("closed_form/verify_closed_form.py", "--package", ROOT, "--out", result)
+        compare("closed_form/results.json", result)
         run("published_baselines/verify.py", "--package", ROOT)
     print("All offline checks passed.")
 

@@ -1,0 +1,79 @@
+{
+  "source_sha256": {
+    "data/action_count.csv": "f1b77135bb8571f0fb95f5a30c72ef487c7d55e0d20f313c3a65760e4788a998",
+    "exact_stopping/items.csv": "acf11bd8124c788986be8e8f8b79e48cf2e71932a696ca53ade0ed547662e3d7",
+    "exact_stopping/items_offered.csv": "21f93db41116b1ec84bd7a71663fa9a9409de281be8ee9b053a99748a88c48d6",
+    "exact_stopping/replay.py": "34a7df321d9fe65857f6cf433905b81887c37a74feaf0f479c1bf89edf94df0d",
+    "external_eval/calls.jsonl": "a992f769bb8cfd663ab05103d7951cbe210646a014f02c4b6aa8090fbe433e0d",
+    "external_eval/items.json": "1d05905c14e424bd42d7609770ed1e8865618dd12fca19fe6fbb73bffb769596",
+    "fourth_call/options.json": "4da983000380c79941bcdbd782b3b1c1e10e0813108d9736cdb3d52c861a3e79",
+    "open_weight_check/predictions.jsonl": "ac7c182a60f983712d4196d52e15b1b351e41500dd6abd95f6ea41cebc3ff55f",
+    "open_weight_test/cohort.json": "26be8ddd6e9311ee7e1045556fcafc92654b7ce1c0a06bca5d0aafd575904c27",
+    "open_weight_test/official_counts.json": "09c60b43a51168850e678e7ac510a49f7fabf8f634e22925c325e765d3e868bb",
+    "open_weight_test/predictions.jsonl": "fa021c084223a5ea8d99f8f612fe654c6808e8c3f95edcdae0c2537d799fb64c",
+    "stopping_comparison/bound_ablation.py": "2b6413fe9084883f047b7a8415c958abcb0f48ceeb6430e83b8e97ebda0d97a3",
+    "stopping_comparison/compare.py": "1f9c818006aae348dade35adb1a9e9b30f6e5bf3d5168a165649cd02406a168d"
+  },
+  "by_domain": {
+    "fixed": {
+      "dev_held_out": {
+        "n": 103,
+        "global_calls": 385,
+        "pairwise_calls": 292,
+        "pairwise_earlier": 81,
+        "matches_four": 103
+      },
+      "test": {
+        "n": 60,
+        "global_calls": 229,
+        "pairwise_calls": 180,
+        "pairwise_earlier": 47,
+        "matches_four": 60
+      },
+      "open_weight_held_out": {
+        "n": 32,
+        "global_calls": 123,
+        "pairwise_calls": 89,
+        "pairwise_earlier": 31,
+        "matches_four": 32
+      },
+      "open_weight_test": {
+        "n": 60,
+        "global_calls": 239,
+        "pairwise_calls": 175,
+        "pairwise_earlier": 60,
+        "matches_four": 60
+      }
+    },
+    "offered": {
+      "dev_held_out": {
+        "n": 103,
+        "global_calls": 384,
+        "pairwise_calls": 315,
+        "pairwise_earlier": 64,
+        "matches_four": 103
+      },
+      "test": {
+        "n": 60,
+        "global_calls": 240,
+        "pairwise_calls": 191,
+        "pairwise_earlier": 46,
+        "matches_four": 60
+      },
+      "open_weight_held_out": {
+        "n": 32,
+        "global_calls": 115,
+        "pairwise_calls": 94,
+        "pairwise_earlier": 21,
+        "matches_four": 32
+      },
+      "open_weight_test": {
+        "n": 60,
+        "global_calls": 240,
+        "pairwise_calls": 180,
+        "pairwise_earlier": 60,
+        "matches_four": 60
+      }
+    }
+  }
+}

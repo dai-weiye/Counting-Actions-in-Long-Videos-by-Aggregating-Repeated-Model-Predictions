@@ -4,7 +4,7 @@ The 32 videos, four slots, fixed model revision, frame budgets, parser and aggre
 
 ## Offline scoring
 
-Run the following command from the top-level anonymous reproduction package.
+Run the following command from the repository root.
 
 ```sh
 python -B open_weight_check/score.py --labels data/action_count.csv --out replay_open_weight.json --items-out replay_open_weight.csv

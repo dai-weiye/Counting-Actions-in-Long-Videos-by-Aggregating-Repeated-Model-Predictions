@@ -1,0 +1,259 @@
+{
+  "slot_order": [
+    "U1",
+    "U2",
+    "U3",
+    "C4"
+  ],
+  "cohorts": {
+    "development_all": {
+      "n": 206,
+      "policies": {
+        "vote_first_offered": {
+          "calls": 505,
+          "answered": 206,
+          "correct": 153
+        },
+        "vote_lower_fixed": {
+          "calls": 598,
+          "answered": 206,
+          "correct": 152
+        },
+        "distance_fixed": {
+          "calls": 595,
+          "answered": 206,
+          "correct": 152
+        },
+        "vote_lower_offered": {
+          "calls": 632,
+          "answered": 206,
+          "correct": 151
+        },
+        "distance_offered": {
+          "calls": 632,
+          "answered": 206,
+          "correct": 151
+        }
+      },
+      "paired": {
+        "vote_first_offered_vs_distance_fixed": {
+          "different_decisions": 16,
+          "different_stops": 110
+        },
+        "vote_lower_fixed_vs_distance_fixed": {
+          "different_decisions": 1,
+          "different_stops": 3
+        },
+        "vote_lower_offered_vs_distance_offered": {
+          "different_decisions": 1,
+          "different_stops": 0
+        }
+      }
+    },
+    "development_held_out": {
+      "n": 103,
+      "policies": {
+        "vote_first_offered": {
+          "calls": 249,
+          "answered": 103,
+          "correct": 81
+        },
+        "vote_lower_fixed": {
+          "calls": 292,
+          "answered": 103,
+          "correct": 79
+        },
+        "distance_fixed": {
+          "calls": 292,
+          "answered": 103,
+          "correct": 79
+        },
+        "vote_lower_offered": {
+          "calls": 315,
+          "answered": 103,
+          "correct": 78
+        },
+        "distance_offered": {
+          "calls": 315,
+          "answered": 103,
+          "correct": 78
+        }
+      },
+      "paired": {
+        "vote_first_offered_vs_distance_fixed": {
+          "different_decisions": 6,
+          "different_stops": 52
+        },
+        "vote_lower_fixed_vs_distance_fixed": {
+          "different_decisions": 0,
+          "different_stops": 0
+        },
+        "vote_lower_offered_vs_distance_offered": {
+          "different_decisions": 0,
+          "different_stops": 0
+        }
+      }
+    },
+    "official_test_all": {
+      "n": 60,
+      "policies": {
+        "vote_first_offered": {
+          "calls": 147,
+          "answered": 59,
+          "correct": 37
+        },
+        "vote_lower_fixed": {
+          "calls": 187,
+          "answered": 59,
+          "correct": 33
+        },
+        "distance_fixed": {
+          "calls": 180,
+          "answered": 59,
+          "correct": 33
+        },
+        "vote_lower_offered": {
+          "calls": 191,
+          "answered": 59,
+          "correct": 38
+        },
+        "distance_offered": {
+          "calls": 191,
+          "answered": 59,
+          "correct": 38
+        }
+      },
+      "paired": {
+        "vote_first_offered_vs_distance_fixed": {
+          "different_decisions": 10,
+          "different_stops": 35
+        },
+        "vote_lower_fixed_vs_distance_fixed": {
+          "different_decisions": 3,
+          "different_stops": 7
+        },
+        "vote_lower_offered_vs_distance_offered": {
+          "different_decisions": 0,
+          "different_stops": 0
+        }
+      }
+    },
+    "open_weight_official_test_all": {
+      "n": 60,
+      "policies": {
+        "vote_first_offered": {
+          "calls": 120,
+          "answered": 60,
+          "correct": 15
+        },
+        "vote_lower_fixed": {
+          "calls": 178,
+          "answered": 60,
+          "correct": 14
+        },
+        "distance_fixed": {
+          "calls": 175,
+          "answered": 60,
+          "correct": 16
+        },
+        "vote_lower_offered": {
+          "calls": 180,
+          "answered": 60,
+          "correct": 15
+        },
+        "distance_offered": {
+          "calls": 180,
+          "answered": 60,
+          "correct": 15
+        }
+      },
+      "paired": {
+        "vote_first_offered_vs_distance_fixed": {
+          "different_decisions": 3,
+          "different_stops": 55
+        },
+        "vote_lower_fixed_vs_distance_fixed": {
+          "different_decisions": 3,
+          "different_stops": 3
+        },
+        "vote_lower_offered_vs_distance_offered": {
+          "different_decisions": 0,
+          "different_stops": 0
+        }
+      }
+    },
+    "open_weight_held_out": {
+      "n": 32,
+      "policies": {
+        "vote_first_offered": {
+          "calls": 64,
+          "answered": 32,
+          "correct": 12
+        },
+        "vote_lower_fixed": {
+          "calls": 91,
+          "answered": 32,
+          "correct": 13
+        },
+        "distance_fixed": {
+          "calls": 89,
+          "answered": 32,
+          "correct": 12
+        },
+        "vote_lower_offered": {
+          "calls": 94,
+          "answered": 32,
+          "correct": 12
+        },
+        "distance_offered": {
+          "calls": 94,
+          "answered": 32,
+          "correct": 12
+        }
+      },
+      "paired": {
+        "vote_first_offered_vs_distance_fixed": {
+          "different_decisions": 2,
+          "different_stops": 25
+        },
+        "vote_lower_fixed_vs_distance_fixed": {
+          "different_decisions": 2,
+          "different_stops": 2
+        },
+        "vote_lower_offered_vs_distance_offered": {
+          "different_decisions": 0,
+          "different_stops": 0
+        }
+      }
+    }
+  },
+  "held_out_error_audit": {
+    "n": 103,
+    "fixed_one_errors": 24,
+    "fixed_four_errors": 24,
+    "shared_errors": 15,
+    "only_fixed_four": [
+      "count_154",
+      "count_166",
+      "count_185",
+      "count_43",
+      "count_44",
+      "count_48",
+      "count_61",
+      "count_76",
+      "count_80"
+    ],
+    "only_fixed_one": [
+      "count_112",
+      "count_119",
+      "count_161",
+      "count_178",
+      "count_201",
+      "count_218",
+      "count_222",
+      "count_58",
+      "count_78"
+    ],
+    "exact_stop_matches_entire_four_call_error_list": true
+  }
+}

@@ -76,10 +76,16 @@ def bootstrap(values):
             "nonpositive_draws": sum(x <= 0 for x in draws)}
 
 
-def fit_on_half(O, y):
+def fit_grid_on_half(O, y):
     perm = np.random.default_rng(0).permutation(len(y))
     dev, test = np.sort(perm[:len(y)//2]), np.sort(perm[len(y)//2:])
-    parameters = max(GRID, key=lambda p: int(np.sum(aggregate(O[dev], p) == y[dev])))
+    correct = {p: int(np.sum(aggregate(O[dev], p) == y[dev])) for p in GRID}
+    parameters = max(GRID, key=correct.get)
+    return parameters, dev, test, correct
+
+
+def fit_on_half(O, y):
+    parameters, dev, test, _ = fit_grid_on_half(O, y)
     return parameters, dev, test
 
 
@@ -167,7 +173,7 @@ def reproduce():
     O = np.array([[int(r[k]) for k in PRIMARY] for r in rows])
     y = np.array([int(r["gold"]) for r in rows])
     expected = np.array([int(r["archived_mamc"]) for r in rows])
-    params, dev, test = fit_on_half(O, y)
+    params, dev, test, grid_correct = fit_grid_on_half(O, y)
     full, single = aggregate(O, params), O[:, 0]
     np.testing.assert_array_equal(full, expected, err_msg="Archived MAMC item differs")
     orig, base = full == y, single == y
@@ -222,6 +228,12 @@ def reproduce():
                      "upper": accuracy(upper == y), "lower_changed_outputs": int(np.sum(lower != full)),
                      "tie_items": [{"item_id": ids[i], "choices": CANDIDATES[tied[i]].tolist(),
                                     "archived": int(full[i]), "gold": int(y[i])} for i in ties]}
+    score_ties = lower[test] != upper[test]
+    exact_results["held_out_by_score_maximum"] = {
+        name: {"n": len(idx), "archived_correct": int(np.sum(full[idx] == y[idx])),
+               "lower_correct": int(np.sum(lower[idx] == y[idx]))}
+        for name, idx in (("unique", test[~score_ties]), ("tied", test[score_ties]))
+    }
     view_metrics = {"n_disagree_first_three": int(np.sum(np.ptp(O[:,:3],axis=1) != 0)),
                     "n_unanimous_four": int(np.sum(np.ptp(O,axis=1) == 0)),
                     "undercounts_with_a_correct_call": int(np.sum((full<y) & np.any(O==y[:,None],axis=1)))}
@@ -277,6 +289,7 @@ def reproduce():
                         "historical_fixed_rate": 0.463, "one_sided_binomial_p": hist_p,
                         "archive_item_predictions_verified": n},
             "selection": {"parameters": list(params), "dev": accuracy(orig[dev]),
+                          "fit_grid_correct_histogram": dict(sorted(Counter(grid_correct.values()).items(), reverse=True)),
                           "holdout": accuracy(orig[test]), "holdout_single": accuracy(base[test]),
                           "holdout_majority": accuracy(majority[test]==y[test]),
                           "holdout_vs_single": paired(orig[test],base[test]),

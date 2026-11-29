@@ -1,0 +1,24 @@
+{
+  "held_out_n": 103,
+  "fixed_replay_sha256": "acf11bd8124c788986be8e8f8b79e48cf2e71932a696ca53ade0ed547662e3d7",
+  "archived_error_report_groups": {
+    "under": {
+      "gold_reported": 10,
+      "all_below": 5,
+      "all_above": 0,
+      "straddle_without_gold": 1
+    },
+    "over": {
+      "gold_reported": 3,
+      "all_below": 0,
+      "all_above": 2,
+      "straddle_without_gold": 0
+    }
+  },
+  "fixed_integer_and_exact_directions": {
+    "correct": 79,
+    "over": 4,
+    "under": 20
+  },
+  "source_sha256": "f1b77135bb8571f0fb95f5a30c72ef487c7d55e0d20f313c3a65760e4788a998"
+}

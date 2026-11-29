@@ -1,0 +1,36 @@
+{
+  "InternVL-Chat-V1-5": {
+    "exact_reports": 2524,
+    "exact_vote_correct": 808,
+    "first_correct": 796,
+    "fixed_reports": 3696,
+    "full_vote_abstentions": 0,
+    "full_vote_correct": 808,
+    "matched_full_vote": 924,
+    "questions": 924,
+    "stops_after_report": {
+      "1": 0,
+      "2": 290,
+      "3": 592,
+      "4": 42
+    },
+    "unparsed_reports": 0
+  },
+  "llava_v1.5_7b": {
+    "exact_reports": 2653,
+    "exact_vote_correct": 719,
+    "first_correct": 711,
+    "fixed_reports": 3696,
+    "full_vote_abstentions": 0,
+    "full_vote_correct": 719,
+    "matched_full_vote": 924,
+    "questions": 924,
+    "stops_after_report": {
+      "1": 0,
+      "2": 233,
+      "3": 577,
+      "4": 114
+    },
+    "unparsed_reports": 0
+  }
+}

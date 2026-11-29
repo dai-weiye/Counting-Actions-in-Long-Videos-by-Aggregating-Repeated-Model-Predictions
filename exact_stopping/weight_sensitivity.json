@@ -1,0 +1,30 @@
+{
+  "by_domain": {
+    "fixed": {
+      "completion_set_disagreements": 0,
+      "earliest_stop_disagreements": 0,
+      "full_sequences": 38682,
+      "full_winner_disagreements": 0,
+      "nonempty_prefixes": 46900,
+      "option_sets": 42,
+      "prefix_winner_disagreements": 0
+    },
+    "offered": {
+      "completion_set_disagreements": 0,
+      "earliest_stop_disagreements": 0,
+      "full_sequences": 38682,
+      "full_winner_disagreements": 0,
+      "nonempty_prefixes": 46900,
+      "option_sets": 42,
+      "prefix_winner_disagreements": 0
+    }
+  },
+  "exact_match_bonuses": [
+    1,
+    2,
+    3
+  ],
+  "four_call_budget": 4,
+  "symmetric_distance_cost": 4,
+  "tie_priority": "smaller count"
+}

@@ -7,7 +7,7 @@ The MLVU authors released test answers in their 18 March 2025 update. We used al
 - [Pinned test files](https://huggingface.co/datasets/sy1998/MLVU_Test/tree/4a9826be2bc6c86f9cab9222a06a55c224098958)
 - [Primary dataset card and research-use terms](https://huggingface.co/datasets/MLVU/MLVU_Test)
 
-From the root of the extracted supplement, reproduce the paired statistics and independently refit the development-only duration predictor:
+From the repository root, run the commands below to reproduce the paired statistics and refit the development-only duration predictor.
 
 ```sh
 python external_eval/verify_release.py
@@ -23,7 +23,7 @@ The service paused after 160 model responses when five submissions returned HTTP
 
 All 60 source videos were hashed before 38 completed videos were removed from the working cache. The export matched both planned frame inputs for each video to its previously recorded file digest and rehashed each of the 22 files still available. `run_settings.json` records these counts. `prepare_scores_from_frozen.py` performs this cache-aware export. The original preparation and scoring scripts are preserved under their recorded digests in `analysis_lock.json`.
 
-To reconstruct the inputs from the pinned release, install requests, PyArrow, scikit-learn, NumPy, OpenCV and Pillow. From an extracted writable copy of the supplement:
+To reconstruct the inputs from the pinned release, install requests, PyArrow, scikit-learn, NumPy, OpenCV and Pillow. Run the following command from a writable checkout.
 
 ```sh
 python external_eval/prepare_inputs.py --cache "$VIDEO_CACHE" --inventory

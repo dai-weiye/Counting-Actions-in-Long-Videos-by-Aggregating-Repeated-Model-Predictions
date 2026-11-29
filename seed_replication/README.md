@@ -18,6 +18,6 @@ python seed_replication/design.py --annotations "$MLVU_ANNOTATIONS" --video-dir 
 python seed_replication/verify_payload.py --design seed_replication/main_design.json --counts seed_replication/main_terminal_counts.jsonl --annotations "$MLVU_ANNOTATIONS" --video-dir "$MLVU_VIDEOS" --item count_121 --group 1 --call 1 --inference-protocol inference_protocol.py
 ```
 
-Use --recovery with design.py to reconstruct the six-video input panel. The optional collect.py sends model requests to the original service with a caller-supplied MAMC_API_KEY. Its --run directory holds private diagnostic records and should be kept separate from the released anonymous files.
+Use --recovery with design.py to reconstruct the six-video input panel. The optional collect.py sends model requests to the original service with a caller-supplied MAMC_API_KEY. Its --run directory holds private diagnostic records and should be kept separate from the bundled input records.
 
 The main panel resumed from 648 terminal slots after an interruption in service billing. Before resuming we verified the hashes for all 32 original videos and rebuilt each request independently from the 256-frame pool. All earlier terminal records were preserved. The main_coverage.json file separates model replies and exhausted transport attempts across the complete set of assigned slots.

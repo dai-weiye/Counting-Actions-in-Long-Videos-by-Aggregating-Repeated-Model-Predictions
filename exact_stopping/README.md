@@ -12,7 +12,9 @@ Adaptive sampling for self-consistency was studied by [Aggarwal and colleagues a
 
 ## Replay and exhaustive verification
 
-Run from the anonymous package root with Python and NumPy. The development replay uses the archived numeric reports and their item-specific options.
+Run `python3 -B exact_stopping/weight_sensitivity.py` from the repository root to check how changing the exact-match bonus affects the decision. The script enumerates four-call completions for all observed option sets with symmetric distance cost 4, bonuses 1, 2 and 3, and smaller-count tie priority. It compares winners and earliest safe stops for both candidate domains against the stored results in `weight_sensitivity.json`.
+
+Run from the repository root with Python and NumPy. The development replay uses the archived numeric reports and their item-specific options.
 
 ```sh
 python exact_stopping/replay.py --dev-csv data/action_count.csv --dev-options fourth_call/options.json --out replay_stopping.json --items-out replay_stopping.csv
